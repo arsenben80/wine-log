@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' blob:; media-src 'self' blob: mediastream:; connect-src 'none'; worker-src 'self'; manifest-src 'self'; font-src 'none'; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="no-referrer">
+  <meta name="theme-color" content="#6d1a36">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="Wine Log">
+  <title>Wine Log</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="icons/icon-192.png" type="image/png">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <link rel="stylesheet" href="styles.css">
+  <script src="db.js" defer></script>
+  <script src="scanner.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <button type="button" id="back" class="topbar-btn" aria-label="Back" hidden>‹ Back</button>
+    <h1 id="title">Wine Log</h1>
+    <a id="backup-link" class="topbar-btn topbar-right" href="#/backup">Backup</a>
+  </header>
+
+  <main id="view" tabindex="-1"></main>
+
+  <!-- Camera overlay (shared by the Find and Add screens) -->
+  <div id="scanner" class="scanner" hidden role="dialog" aria-modal="true" aria-label="Scan barcode">
+    <div class="scanner-video-wrap">
+      <video id="scanner-video" playsinline muted></video>
+      <div class="scanner-guide" aria-hidden="true"></div>
+      <p id="scanner-status" class="scanner-status">Starting camera…</p>
+    </div>
+    <div id="scanner-error" class="scanner-error" hidden>
+      <p id="scanner-error-msg" class="scanner-error-title"></p>
+      <p>To turn the camera on:</p>
+      <ul>
+        <li><strong>iPhone:</strong> open the Settings app → Apps → Safari → Camera → choose “Allow” or “Ask”. Then close Wine Log and open it again.</li>
+        <li><strong>Android:</strong> long-press the Wine Log icon → App info → Permissions → Camera → Allow. In Chrome itself: tap the icon left of the address → Permissions → Camera.</li>
+      </ul>
+      <p>You can still type the barcode below, or search by name.</p>
+    </div>
+    <form id="scanner-manual" class="scanner-manual">
+      <label for="scanner-code">Or type the barcode</label>
+      <div class="row">
+        <input id="scanner-code" type="text" inputmode="numeric" autocomplete="off" enterkeyhint="go" maxlength="64">
+        <button type="submit" class="btn">Use</button>
+      </div>
+    </form>
+    <button type="button" id="scanner-cancel" class="btn btn-block btn-light">Cancel</button>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+</body>
+</html>
