@@ -2,13 +2,14 @@
  * Saves every app file on the first visit, then serves them from the phone,
  * so the app opens and works with no signal. Bump CACHE when you change any file.
  */
-const CACHE = 'wine-log-v1';
+const CACHE = 'wine-log-v1.1';
 const FILES = [
   './',
   'index.html',
   'styles.css',
   'app.js',
   'db.js',
+  'share.js',
   'scanner.js',
   'manifest.json',
   'lib/zxing.min.js',

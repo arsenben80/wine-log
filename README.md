@@ -1,4 +1,4 @@
-# Wine Log v1
+# Wine Log v1.1
 
 A personal, offline wine log for your phone. Scan a bottle in the supermarket and see at once whether you've had it and whether you'd buy it again.
 
@@ -12,11 +12,13 @@ A personal, offline wine log for your phone. Scan a bottle in the supermarket an
 |---|---|
 | `index.html` | App shell and camera overlay |
 | `styles.css` | Styles |
-| `app.js` | Screens (Find, Wine, Add/Rate, Backup), routing, photos, price indicator |
-| `db.js` | All IndexedDB access, validation, export/import |
+| `app.js` | Screens (Find + filters, Wine, Add/Rate, Share, Add a shared wine, Backup), routing, photos, price indicator |
+| `db.js` | All IndexedDB access, validation, export/import, one-time upgrade of v1 data |
+| `share.js` | Builds and checks links for sharing one wine |
 | `scanner.js` | Camera + barcode reading (built-in detector on Android, ZXing elsewhere) |
 | `service-worker.js` | Saves every file on the phone for offline use |
 | `manifest.json`, `icons/` | Home-screen install |
+| `docs/` | v1 and v1.1 specs |
 | `lib/zxing.min.js` | ZXing barcode library v0.23.0 (`@zxing/library` UMD build, Apache-2.0, see `lib/ZXING-LICENSE.txt`) |
 
 ## Publish on GitHub Pages
@@ -30,3 +32,11 @@ A personal, offline wine log for your phone. Scan a bottle in the supermarket an
 ## Updating the app later
 
 Change the files, then **bump `CACHE` in `service-worker.js`** (e.g. `wine-log-v2`) so phones pick up the new version. Phones update the next time the app is opened with signal.
+
+## Upgrading from v1
+
+The first time v1.1 opens on a phone that has v1 data, each wine's shop, price and previous price become its first place (kind "shop"). A price with no shop becomes a place called "Unknown shop", which can be renamed. Wines from v1 have no type or region until you edit them. The upgrade runs as one database transaction: if it fails, the v1 data is left as it was. v1 backup files can still be imported.
+
+## Sharing
+
+A shared wine travels in the link itself, after the `#`, so GitHub never receives it. The label photo is not included, and the note only if you switch it on. Anyone who has the link can read it. Incoming links are checked strictly (size, fields, types, lengths) before anything is shown, and nothing is saved until you tap Add.

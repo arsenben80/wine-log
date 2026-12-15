@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' blob:; media-src 'self' blob: mediastream:; connect-src 'none'; worker-src 'self'; manifest-src 'self'; font-src 'none'; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'">
   <meta name="referrer" content="no-referrer">
-  <meta name="theme-color" content="#6d1a36">
+  <meta name="theme-color" content="#ffffff">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
@@ -16,12 +16,13 @@
   <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
   <link rel="stylesheet" href="styles.css">
   <script src="db.js" defer></script>
+  <script src="share.js" defer></script>
   <script src="scanner.js" defer></script>
   <script src="app.js" defer></script>
 </head>
 <body>
   <header class="topbar">
-    <button type="button" id="back" class="topbar-btn" aria-label="Back" hidden>‹ Back</button>
+    <button type="button" id="back" class="topbar-btn" hidden><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>Back</button>
     <h1 id="title">Wine Log</h1>
     <a id="backup-link" class="topbar-btn topbar-right" href="#/backup">Backup</a>
   </header>
@@ -51,7 +52,7 @@
         <button type="submit" class="btn">Use</button>
       </div>
     </form>
-    <button type="button" id="scanner-cancel" class="btn btn-block btn-light">Cancel</button>
+    <button type="button" id="scanner-cancel" class="btn btn-block">Cancel</button>
   </div>
 
   <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
